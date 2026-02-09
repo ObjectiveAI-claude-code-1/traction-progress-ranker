@@ -1,0 +1,152 @@
+{
+  "type": "vector.function",
+  "description": "Ranks YC applications by traction and progress evidence. Compares execution evidence across applications and produces a probability distribution where higher scores indicate stronger demonstrated traction. Evaluates product existence, user/revenue validation, progress velocity, technical foundation, and overall validation quality.",
+  "input_schema": {
+    "type": "object",
+    "description": "Input for ranking YC applications by traction and progress. Provide an array of traction evidence objects to compare.",
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Array of traction evidence objects from YC applications to rank. Each item contains multi-modal evidence of execution and progress.",
+        "minItems": 2,
+        "items": {
+          "type": "object",
+          "description": "Traction evidence from a YC application",
+          "properties": {
+            "demo_video": {
+              "type": "video",
+              "description": "A video demonstrating the product's functionality and user workflows"
+            },
+            "link_to_product": {
+              "type": "string",
+              "description": "URL to the live product or application"
+            },
+            "company_url": {
+              "type": "string",
+              "description": "URL to the company website"
+            },
+            "are_people_using": {
+              "type": "boolean",
+              "description": "Whether people are currently using the product"
+            },
+            "do_have_revenue": {
+              "type": "boolean",
+              "description": "Whether the company has generated revenue"
+            },
+            "how_far_along": {
+              "type": "string",
+              "description": "Description of current progress: MVP status, user counts, metrics, milestones achieved"
+            },
+            "how_long_working": {
+              "type": "string",
+              "description": "How long the team has been working on this idea"
+            },
+            "what_tech_stack": {
+              "type": "string",
+              "description": "Technologies, frameworks, and infrastructure used"
+            },
+            "who_writes_code": {
+              "type": "string",
+              "description": "Who handles technical development: founders, hired engineers, outsourced, etc."
+            }
+          },
+          "required": [
+            "demo_video",
+            "link_to_product",
+            "company_url",
+            "are_people_using",
+            "do_have_revenue",
+            "how_far_along",
+            "how_long_working",
+            "what_tech_stack",
+            "who_writes_code"
+          ]
+        }
+      }
+    },
+    "required": [
+      "items"
+    ]
+  },
+  "input_maps": [
+    {
+      "$starlark": "input['items']"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "product-existence-scorer",
+      "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+      "map": 0,
+      "input": {
+        "$starlark": "{'demo_video': map['demo_video'], 'link_to_product': map['link_to_product'], 'how_far_along': map['how_far_along']}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "user-revenue-scorer",
+      "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+      "map": 0,
+      "input": {
+        "$starlark": "{'are_people_using': map['are_people_using'], 'do_have_revenue': map['do_have_revenue'], 'how_far_along': map['how_far_along']}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "progress-velocity-scorer",
+      "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+      "map": 0,
+      "input": {
+        "$starlark": "{'how_long_working': map['how_long_working'], 'how_far_along': map['how_far_along'], 'are_people_using': map['are_people_using'], 'do_have_revenue': map['do_have_revenue']}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "technical-foundation-scorer",
+      "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+      "map": 0,
+      "input": {
+        "$starlark": "{'what_tech_stack': map['what_tech_stack'], 'who_writes_code': map['who_writes_code'], 'how_far_along': map['how_far_along']}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+      }
+    },
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "holistic-traction-scorer",
+      "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+      "map": 0,
+      "input": {
+        "$starlark": "{'demo_video': map['demo_video'], 'link_to_product': map['link_to_product'], 'company_url': map['company_url'], 'are_people_using': map['are_people_using'], 'do_have_revenue': map['do_have_revenue'], 'how_far_along': map['how_far_along'], 'how_long_working': map['how_long_working'], 'what_tech_stack': map['what_tech_stack'], 'who_writes_code': map['who_writes_code']}"
+      },
+      "output": {
+        "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+      }
+    }
+  ],
+  "output_length": {
+    "$starlark": "len(input['items'])"
+  },
+  "input_split": {
+    "$starlark": "[{'items': [item]} for item in input['items']]"
+  },
+  "input_merge": {
+    "$starlark": "{'items': [sub['items'][0] for sub in input]}"
+  }
+}

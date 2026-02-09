@@ -1,0 +1,37 @@
+{
+  "description": "Default profile",
+  "tasks": [
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "product-existence-scorer",
+      "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "user-revenue-scorer",
+      "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "progress-velocity-scorer",
+      "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "technical-foundation-scorer",
+      "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30"
+    },
+    {
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "holistic-traction-scorer",
+      "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572"
+    }
+  ],
+  "profile": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ]
+}

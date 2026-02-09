@@ -1,0 +1,4342 @@
+[
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/demo1.mp4"
+            }
+          },
+          "link_to_product": "https://app.example.com",
+          "company_url": "https://example.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Launched 4 months ago. 150 paying customers, $12k MRR, 15% month-over-month growth. 94% retention rate. Processing 50k API calls daily.",
+          "how_long_working": "6 months full-time, both founders",
+          "what_tech_stack": "Python/FastAPI backend, React frontend, PostgreSQL, deployed on AWS with auto-scaling",
+          "who_writes_code": "Both co-founders are engineers (ex-Google and ex-Stripe). We do all development ourselves."
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/demo2.mp4"
+            }
+          },
+          "link_to_product": "",
+          "company_url": "https://comingsoon.example.com",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "We have a pitch deck and are looking for a technical co-founder to build the MVP.",
+          "how_long_working": "Thinking about this for 2 years, started seriously 6 months ago",
+          "what_tech_stack": "Planning to use AI and blockchain",
+          "who_writes_code": "Looking for a technical co-founder"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo1.mp4"
+              }
+            },
+            "link_to_product": "https://app.example.com",
+            "how_far_along": "Launched 4 months ago. 150 paying customers, $12k MRR, 15% month-over-month growth. 94% retention rate. Processing 50k API calls daily."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo2.mp4"
+              }
+            },
+            "link_to_product": "",
+            "how_far_along": "We have a pitch deck and are looking for a technical co-founder to build the MVP."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Launched 4 months ago. 150 paying customers, $12k MRR, 15% month-over-month growth. 94% retention rate. Processing 50k API calls daily."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "We have a pitch deck and are looking for a technical co-founder to build the MVP."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "6 months full-time, both founders",
+            "how_far_along": "Launched 4 months ago. 150 paying customers, $12k MRR, 15% month-over-month growth. 94% retention rate. Processing 50k API calls daily.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "Thinking about this for 2 years, started seriously 6 months ago",
+            "how_far_along": "We have a pitch deck and are looking for a technical co-founder to build the MVP.",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python/FastAPI backend, React frontend, PostgreSQL, deployed on AWS with auto-scaling",
+            "who_writes_code": "Both co-founders are engineers (ex-Google and ex-Stripe). We do all development ourselves.",
+            "how_far_along": "Launched 4 months ago. 150 paying customers, $12k MRR, 15% month-over-month growth. 94% retention rate. Processing 50k API calls daily."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Planning to use AI and blockchain",
+            "who_writes_code": "Looking for a technical co-founder",
+            "how_far_along": "We have a pitch deck and are looking for a technical co-founder to build the MVP."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo1.mp4"
+              }
+            },
+            "link_to_product": "https://app.example.com",
+            "company_url": "https://example.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Launched 4 months ago. 150 paying customers, $12k MRR, 15% month-over-month growth. 94% retention rate. Processing 50k API calls daily.",
+            "how_long_working": "6 months full-time, both founders",
+            "what_tech_stack": "Python/FastAPI backend, React frontend, PostgreSQL, deployed on AWS with auto-scaling",
+            "who_writes_code": "Both co-founders are engineers (ex-Google and ex-Stripe). We do all development ourselves."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/demo2.mp4"
+              }
+            },
+            "link_to_product": "",
+            "company_url": "https://comingsoon.example.com",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "We have a pitch deck and are looking for a technical co-founder to build the MVP.",
+            "how_long_working": "Thinking about this for 2 years, started seriously 6 months ago",
+            "what_tech_stack": "Planning to use AI and blockchain",
+            "who_writes_code": "Looking for a technical co-founder"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/fast-mvp.mp4"
+            }
+          },
+          "link_to_product": "https://beta.fastco.com",
+          "company_url": "https://fastco.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "MVP launched, 200 beta users, getting daily feedback and shipping updates weekly",
+          "how_long_working": "8 weeks, nights and weekends",
+          "what_tech_stack": "Next.js, Supabase, Vercel",
+          "who_writes_code": "I'm a full-stack developer, built everything myself"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/slow-mvp.mp4"
+            }
+          },
+          "link_to_product": "https://beta.slowco.com",
+          "company_url": "https://slowco.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "MVP launched, 200 beta users, still iterating on core features",
+          "how_long_working": "3 years part-time, 1 year full-time",
+          "what_tech_stack": "Custom microservices architecture, Kubernetes, multiple databases",
+          "who_writes_code": "Team of 4 engineers I hired"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fast-mvp.mp4"
+              }
+            },
+            "link_to_product": "https://beta.fastco.com",
+            "how_far_along": "MVP launched, 200 beta users, getting daily feedback and shipping updates weekly"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/slow-mvp.mp4"
+              }
+            },
+            "link_to_product": "https://beta.slowco.com",
+            "how_far_along": "MVP launched, 200 beta users, still iterating on core features"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "MVP launched, 200 beta users, getting daily feedback and shipping updates weekly"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "MVP launched, 200 beta users, still iterating on core features"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "8 weeks, nights and weekends",
+            "how_far_along": "MVP launched, 200 beta users, getting daily feedback and shipping updates weekly",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "3 years part-time, 1 year full-time",
+            "how_far_along": "MVP launched, 200 beta users, still iterating on core features",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Next.js, Supabase, Vercel",
+            "who_writes_code": "I'm a full-stack developer, built everything myself",
+            "how_far_along": "MVP launched, 200 beta users, getting daily feedback and shipping updates weekly"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Custom microservices architecture, Kubernetes, multiple databases",
+            "who_writes_code": "Team of 4 engineers I hired",
+            "how_far_along": "MVP launched, 200 beta users, still iterating on core features"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fast-mvp.mp4"
+              }
+            },
+            "link_to_product": "https://beta.fastco.com",
+            "company_url": "https://fastco.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "MVP launched, 200 beta users, getting daily feedback and shipping updates weekly",
+            "how_long_working": "8 weeks, nights and weekends",
+            "what_tech_stack": "Next.js, Supabase, Vercel",
+            "who_writes_code": "I'm a full-stack developer, built everything myself"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/slow-mvp.mp4"
+              }
+            },
+            "link_to_product": "https://beta.slowco.com",
+            "company_url": "https://slowco.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "MVP launched, 200 beta users, still iterating on core features",
+            "how_long_working": "3 years part-time, 1 year full-time",
+            "what_tech_stack": "Custom microservices architecture, Kubernetes, multiple databases",
+            "who_writes_code": "Team of 4 engineers I hired"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/b2b-demo.mp4"
+            }
+          },
+          "link_to_product": "https://app.b2bstartup.com",
+          "company_url": "https://b2bstartup.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "3 enterprise customers (Fortune 500), $8k MRR, 12-month contracts signed, pipeline of 10 more",
+          "how_long_working": "9 months",
+          "what_tech_stack": "Java/Spring Boot, React, AWS, SOC2 compliant",
+          "who_writes_code": "CTO (ex-Salesforce) and 2 senior engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/consumer-demo.mp4"
+            }
+          },
+          "link_to_product": "https://consumerapp.com",
+          "company_url": "https://consumerapp.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "50,000 downloads, 5,000 MAU, planning to add ads once we hit 100k users",
+          "how_long_working": "1 year",
+          "what_tech_stack": "React Native, Firebase",
+          "who_writes_code": "Solo founder, self-taught developer"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/b2b-demo.mp4"
+              }
+            },
+            "link_to_product": "https://app.b2bstartup.com",
+            "how_far_along": "3 enterprise customers (Fortune 500), $8k MRR, 12-month contracts signed, pipeline of 10 more"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/consumer-demo.mp4"
+              }
+            },
+            "link_to_product": "https://consumerapp.com",
+            "how_far_along": "50,000 downloads, 5,000 MAU, planning to add ads once we hit 100k users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "3 enterprise customers (Fortune 500), $8k MRR, 12-month contracts signed, pipeline of 10 more"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "50,000 downloads, 5,000 MAU, planning to add ads once we hit 100k users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "9 months",
+            "how_far_along": "3 enterprise customers (Fortune 500), $8k MRR, 12-month contracts signed, pipeline of 10 more",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "1 year",
+            "how_far_along": "50,000 downloads, 5,000 MAU, planning to add ads once we hit 100k users",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Java/Spring Boot, React, AWS, SOC2 compliant",
+            "who_writes_code": "CTO (ex-Salesforce) and 2 senior engineers",
+            "how_far_along": "3 enterprise customers (Fortune 500), $8k MRR, 12-month contracts signed, pipeline of 10 more"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "React Native, Firebase",
+            "who_writes_code": "Solo founder, self-taught developer",
+            "how_far_along": "50,000 downloads, 5,000 MAU, planning to add ads once we hit 100k users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/b2b-demo.mp4"
+              }
+            },
+            "link_to_product": "https://app.b2bstartup.com",
+            "company_url": "https://b2bstartup.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "3 enterprise customers (Fortune 500), $8k MRR, 12-month contracts signed, pipeline of 10 more",
+            "how_long_working": "9 months",
+            "what_tech_stack": "Java/Spring Boot, React, AWS, SOC2 compliant",
+            "who_writes_code": "CTO (ex-Salesforce) and 2 senior engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/consumer-demo.mp4"
+              }
+            },
+            "link_to_product": "https://consumerapp.com",
+            "company_url": "https://consumerapp.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "50,000 downloads, 5,000 MAU, planning to add ads once we hit 100k users",
+            "how_long_working": "1 year",
+            "what_tech_stack": "React Native, Firebase",
+            "who_writes_code": "Solo founder, self-taught developer"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/tech-founder.mp4"
+            }
+          },
+          "link_to_product": "https://techfounder.app",
+          "company_url": "https://techfounder.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "Beta with 50 users, shipping new features every few days",
+          "how_long_working": "2 months",
+          "what_tech_stack": "Go backend, SvelteKit frontend, Postgres, Railway",
+          "who_writes_code": "I'm a senior engineer with 10 years experience, my co-founder is also technical"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/nontech.mp4"
+            }
+          },
+          "link_to_product": "https://nontech.app",
+          "company_url": "https://nontech.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Launched, 100 users, $500 MRR from friends/family",
+          "how_long_working": "8 months",
+          "what_tech_stack": "Built by offshore agency, not sure of details",
+          "who_writes_code": "Outsourced to a development agency in Eastern Europe, we manage via weekly calls"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/tech-founder.mp4"
+              }
+            },
+            "link_to_product": "https://techfounder.app",
+            "how_far_along": "Beta with 50 users, shipping new features every few days"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/nontech.mp4"
+              }
+            },
+            "link_to_product": "https://nontech.app",
+            "how_far_along": "Launched, 100 users, $500 MRR from friends/family"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "Beta with 50 users, shipping new features every few days"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Launched, 100 users, $500 MRR from friends/family"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "2 months",
+            "how_far_along": "Beta with 50 users, shipping new features every few days",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "8 months",
+            "how_far_along": "Launched, 100 users, $500 MRR from friends/family",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Go backend, SvelteKit frontend, Postgres, Railway",
+            "who_writes_code": "I'm a senior engineer with 10 years experience, my co-founder is also technical",
+            "how_far_along": "Beta with 50 users, shipping new features every few days"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Built by offshore agency, not sure of details",
+            "who_writes_code": "Outsourced to a development agency in Eastern Europe, we manage via weekly calls",
+            "how_far_along": "Launched, 100 users, $500 MRR from friends/family"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/tech-founder.mp4"
+              }
+            },
+            "link_to_product": "https://techfounder.app",
+            "company_url": "https://techfounder.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "Beta with 50 users, shipping new features every few days",
+            "how_long_working": "2 months",
+            "what_tech_stack": "Go backend, SvelteKit frontend, Postgres, Railway",
+            "who_writes_code": "I'm a senior engineer with 10 years experience, my co-founder is also technical"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/nontech.mp4"
+              }
+            },
+            "link_to_product": "https://nontech.app",
+            "company_url": "https://nontech.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Launched, 100 users, $500 MRR from friends/family",
+            "how_long_working": "8 months",
+            "what_tech_stack": "Built by offshore agency, not sure of details",
+            "who_writes_code": "Outsourced to a development agency in Eastern Europe, we manage via weekly calls"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/idea1.mp4"
+            }
+          },
+          "link_to_product": "",
+          "company_url": "https://idea1.com",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Have wireframes and a landing page with 50 email signups",
+          "how_long_working": "3 months part-time",
+          "what_tech_stack": "Planning to use no-code tools",
+          "who_writes_code": "Will use Bubble or similar"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/idea2.mp4"
+            }
+          },
+          "link_to_product": "",
+          "company_url": "https://idea2.com",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Conducting customer interviews, have validated the problem with 20 potential customers",
+          "how_long_working": "2 months",
+          "what_tech_stack": "Not decided yet",
+          "who_writes_code": "Looking for technical co-founder but have CS degree"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/idea1.mp4"
+              }
+            },
+            "link_to_product": "",
+            "how_far_along": "Have wireframes and a landing page with 50 email signups"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/idea2.mp4"
+              }
+            },
+            "link_to_product": "",
+            "how_far_along": "Conducting customer interviews, have validated the problem with 20 potential customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Have wireframes and a landing page with 50 email signups"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Conducting customer interviews, have validated the problem with 20 potential customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "3 months part-time",
+            "how_far_along": "Have wireframes and a landing page with 50 email signups",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "2 months",
+            "how_far_along": "Conducting customer interviews, have validated the problem with 20 potential customers",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Planning to use no-code tools",
+            "who_writes_code": "Will use Bubble or similar",
+            "how_far_along": "Have wireframes and a landing page with 50 email signups"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Not decided yet",
+            "who_writes_code": "Looking for technical co-founder but have CS degree",
+            "how_far_along": "Conducting customer interviews, have validated the problem with 20 potential customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/idea1.mp4"
+              }
+            },
+            "link_to_product": "",
+            "company_url": "https://idea1.com",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Have wireframes and a landing page with 50 email signups",
+            "how_long_working": "3 months part-time",
+            "what_tech_stack": "Planning to use no-code tools",
+            "who_writes_code": "Will use Bubble or similar"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/idea2.mp4"
+              }
+            },
+            "link_to_product": "",
+            "company_url": "https://idea2.com",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Conducting customer interviews, have validated the problem with 20 potential customers",
+            "how_long_working": "2 months",
+            "what_tech_stack": "Not decided yet",
+            "who_writes_code": "Looking for technical co-founder but have CS degree"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/hardware.mp4"
+            }
+          },
+          "link_to_product": "https://hardwarecompany.com/demo",
+          "company_url": "https://hardwarecompany.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Working prototype, 10 units deployed with beta customers, $15k in pre-orders, preparing for manufacturing run",
+          "how_long_working": "18 months",
+          "what_tech_stack": "Custom PCB, embedded C++, companion iOS/Android app in Flutter, AWS IoT backend",
+          "who_writes_code": "CTO is embedded systems engineer (ex-Apple), I handle firmware, we have a mobile dev contractor"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/saas.mp4"
+            }
+          },
+          "link_to_product": "https://sassapp.com",
+          "company_url": "https://sasscompany.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "500 users, $3k MRR, growing 10% monthly",
+          "how_long_working": "18 months",
+          "what_tech_stack": "Rails, React, Heroku",
+          "who_writes_code": "Both founders are developers"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/hardware.mp4"
+              }
+            },
+            "link_to_product": "https://hardwarecompany.com/demo",
+            "how_far_along": "Working prototype, 10 units deployed with beta customers, $15k in pre-orders, preparing for manufacturing run"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/saas.mp4"
+              }
+            },
+            "link_to_product": "https://sassapp.com",
+            "how_far_along": "500 users, $3k MRR, growing 10% monthly"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Working prototype, 10 units deployed with beta customers, $15k in pre-orders, preparing for manufacturing run"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "500 users, $3k MRR, growing 10% monthly"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "18 months",
+            "how_far_along": "Working prototype, 10 units deployed with beta customers, $15k in pre-orders, preparing for manufacturing run",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "18 months",
+            "how_far_along": "500 users, $3k MRR, growing 10% monthly",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Custom PCB, embedded C++, companion iOS/Android app in Flutter, AWS IoT backend",
+            "who_writes_code": "CTO is embedded systems engineer (ex-Apple), I handle firmware, we have a mobile dev contractor",
+            "how_far_along": "Working prototype, 10 units deployed with beta customers, $15k in pre-orders, preparing for manufacturing run"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Rails, React, Heroku",
+            "who_writes_code": "Both founders are developers",
+            "how_far_along": "500 users, $3k MRR, growing 10% monthly"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/hardware.mp4"
+              }
+            },
+            "link_to_product": "https://hardwarecompany.com/demo",
+            "company_url": "https://hardwarecompany.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Working prototype, 10 units deployed with beta customers, $15k in pre-orders, preparing for manufacturing run",
+            "how_long_working": "18 months",
+            "what_tech_stack": "Custom PCB, embedded C++, companion iOS/Android app in Flutter, AWS IoT backend",
+            "who_writes_code": "CTO is embedded systems engineer (ex-Apple), I handle firmware, we have a mobile dev contractor"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/saas.mp4"
+              }
+            },
+            "link_to_product": "https://sassapp.com",
+            "company_url": "https://sasscompany.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "500 users, $3k MRR, growing 10% monthly",
+            "how_long_working": "18 months",
+            "what_tech_stack": "Rails, React, Heroku",
+            "who_writes_code": "Both founders are developers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/consistent.mp4"
+            }
+          },
+          "link_to_product": "https://consistent.app",
+          "company_url": "https://consistent.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Launched 3 months ago, 80 paying customers, $5k MRR",
+          "how_long_working": "5 months",
+          "what_tech_stack": "Python/Django, React, PostgreSQL, AWS",
+          "who_writes_code": "Both founders are engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/inconsistent.mp4"
+            }
+          },
+          "link_to_product": "https://inconsistent.app",
+          "company_url": "https://inconsistent.com",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Building for 3 years, completely rebuilt twice, almost ready to launch, expecting millions of users",
+          "how_long_working": "3 years full-time with team of 5",
+          "what_tech_stack": "Kubernetes, microservices, ML pipeline, blockchain integration, quantum-ready architecture",
+          "who_writes_code": "Team of 5 senior engineers"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/consistent.mp4"
+              }
+            },
+            "link_to_product": "https://consistent.app",
+            "how_far_along": "Launched 3 months ago, 80 paying customers, $5k MRR"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/inconsistent.mp4"
+              }
+            },
+            "link_to_product": "https://inconsistent.app",
+            "how_far_along": "Building for 3 years, completely rebuilt twice, almost ready to launch, expecting millions of users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Launched 3 months ago, 80 paying customers, $5k MRR"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Building for 3 years, completely rebuilt twice, almost ready to launch, expecting millions of users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "5 months",
+            "how_far_along": "Launched 3 months ago, 80 paying customers, $5k MRR",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "3 years full-time with team of 5",
+            "how_far_along": "Building for 3 years, completely rebuilt twice, almost ready to launch, expecting millions of users",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python/Django, React, PostgreSQL, AWS",
+            "who_writes_code": "Both founders are engineers",
+            "how_far_along": "Launched 3 months ago, 80 paying customers, $5k MRR"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Kubernetes, microservices, ML pipeline, blockchain integration, quantum-ready architecture",
+            "who_writes_code": "Team of 5 senior engineers",
+            "how_far_along": "Building for 3 years, completely rebuilt twice, almost ready to launch, expecting millions of users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/consistent.mp4"
+              }
+            },
+            "link_to_product": "https://consistent.app",
+            "company_url": "https://consistent.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Launched 3 months ago, 80 paying customers, $5k MRR",
+            "how_long_working": "5 months",
+            "what_tech_stack": "Python/Django, React, PostgreSQL, AWS",
+            "who_writes_code": "Both founders are engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/inconsistent.mp4"
+              }
+            },
+            "link_to_product": "https://inconsistent.app",
+            "company_url": "https://inconsistent.com",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Building for 3 years, completely rebuilt twice, almost ready to launch, expecting millions of users",
+            "how_long_working": "3 years full-time with team of 5",
+            "what_tech_stack": "Kubernetes, microservices, ML pipeline, blockchain integration, quantum-ready architecture",
+            "who_writes_code": "Team of 5 senior engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/rocket.mp4"
+            }
+          },
+          "link_to_product": "https://rocket.io",
+          "company_url": "https://rocket.io",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Week 1: built MVP. Week 2: first user. Week 4: first payment. Now at $2k MRR after 6 weeks.",
+          "how_long_working": "6 weeks",
+          "what_tech_stack": "Python, Flask, SQLite, deployed on Render",
+          "who_writes_code": "I'm a senior backend engineer, shipping daily"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/stalled.mp4"
+            }
+          },
+          "link_to_product": "https://stalled.io",
+          "company_url": "https://stalled.io",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Still perfecting the product. Working on v4 of the architecture. Will launch when ready.",
+          "how_long_working": "2.5 years full-time",
+          "what_tech_stack": "Custom framework, own database engine, proprietary language",
+          "who_writes_code": "Me and 2 other engineers"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/rocket.mp4"
+              }
+            },
+            "link_to_product": "https://rocket.io",
+            "how_far_along": "Week 1: built MVP. Week 2: first user. Week 4: first payment. Now at $2k MRR after 6 weeks."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/stalled.mp4"
+              }
+            },
+            "link_to_product": "https://stalled.io",
+            "how_far_along": "Still perfecting the product. Working on v4 of the architecture. Will launch when ready."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Week 1: built MVP. Week 2: first user. Week 4: first payment. Now at $2k MRR after 6 weeks."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Still perfecting the product. Working on v4 of the architecture. Will launch when ready."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "6 weeks",
+            "how_far_along": "Week 1: built MVP. Week 2: first user. Week 4: first payment. Now at $2k MRR after 6 weeks.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "2.5 years full-time",
+            "how_far_along": "Still perfecting the product. Working on v4 of the architecture. Will launch when ready.",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python, Flask, SQLite, deployed on Render",
+            "who_writes_code": "I'm a senior backend engineer, shipping daily",
+            "how_far_along": "Week 1: built MVP. Week 2: first user. Week 4: first payment. Now at $2k MRR after 6 weeks."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Custom framework, own database engine, proprietary language",
+            "who_writes_code": "Me and 2 other engineers",
+            "how_far_along": "Still perfecting the product. Working on v4 of the architecture. Will launch when ready."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/rocket.mp4"
+              }
+            },
+            "link_to_product": "https://rocket.io",
+            "company_url": "https://rocket.io",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Week 1: built MVP. Week 2: first user. Week 4: first payment. Now at $2k MRR after 6 weeks.",
+            "how_long_working": "6 weeks",
+            "what_tech_stack": "Python, Flask, SQLite, deployed on Render",
+            "who_writes_code": "I'm a senior backend engineer, shipping daily"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/stalled.mp4"
+              }
+            },
+            "link_to_product": "https://stalled.io",
+            "company_url": "https://stalled.io",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Still perfecting the product. Working on v4 of the architecture. Will launch when ready.",
+            "how_long_working": "2.5 years full-time",
+            "what_tech_stack": "Custom framework, own database engine, proprietary language",
+            "who_writes_code": "Me and 2 other engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/marketplace.mp4"
+            }
+          },
+          "link_to_product": "https://marketplace.app",
+          "company_url": "https://marketplace.app",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Live marketplace with 200 sellers and 1,500 buyers. GMV of $45k last month, we take 15% = $6,750 revenue.",
+          "how_long_working": "7 months",
+          "what_tech_stack": "Node.js, MongoDB, Stripe Connect, AWS",
+          "who_writes_code": "Technical co-founder handles backend, I do frontend and ops"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/simple-tool.mp4"
+            }
+          },
+          "link_to_product": "https://simpletool.co",
+          "company_url": "https://simpletool.co",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "Free tool with 3,000 users. Getting good feedback. Will add premium tier soon.",
+          "how_long_working": "4 months",
+          "what_tech_stack": "Vue.js, Supabase",
+          "who_writes_code": "Solo founder, self-taught"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/marketplace.mp4"
+              }
+            },
+            "link_to_product": "https://marketplace.app",
+            "how_far_along": "Live marketplace with 200 sellers and 1,500 buyers. GMV of $45k last month, we take 15% = $6,750 revenue."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/simple-tool.mp4"
+              }
+            },
+            "link_to_product": "https://simpletool.co",
+            "how_far_along": "Free tool with 3,000 users. Getting good feedback. Will add premium tier soon."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Live marketplace with 200 sellers and 1,500 buyers. GMV of $45k last month, we take 15% = $6,750 revenue."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "Free tool with 3,000 users. Getting good feedback. Will add premium tier soon."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "7 months",
+            "how_far_along": "Live marketplace with 200 sellers and 1,500 buyers. GMV of $45k last month, we take 15% = $6,750 revenue.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "4 months",
+            "how_far_along": "Free tool with 3,000 users. Getting good feedback. Will add premium tier soon.",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Node.js, MongoDB, Stripe Connect, AWS",
+            "who_writes_code": "Technical co-founder handles backend, I do frontend and ops",
+            "how_far_along": "Live marketplace with 200 sellers and 1,500 buyers. GMV of $45k last month, we take 15% = $6,750 revenue."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Vue.js, Supabase",
+            "who_writes_code": "Solo founder, self-taught",
+            "how_far_along": "Free tool with 3,000 users. Getting good feedback. Will add premium tier soon."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/marketplace.mp4"
+              }
+            },
+            "link_to_product": "https://marketplace.app",
+            "company_url": "https://marketplace.app",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Live marketplace with 200 sellers and 1,500 buyers. GMV of $45k last month, we take 15% = $6,750 revenue.",
+            "how_long_working": "7 months",
+            "what_tech_stack": "Node.js, MongoDB, Stripe Connect, AWS",
+            "who_writes_code": "Technical co-founder handles backend, I do frontend and ops"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/simple-tool.mp4"
+              }
+            },
+            "link_to_product": "https://simpletool.co",
+            "company_url": "https://simpletool.co",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "Free tool with 3,000 users. Getting good feedback. Will add premium tier soon.",
+            "how_long_working": "4 months",
+            "what_tech_stack": "Vue.js, Supabase",
+            "who_writes_code": "Solo founder, self-taught"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/ai-startup.mp4"
+            }
+          },
+          "link_to_product": "https://ai-startup.com/app",
+          "company_url": "https://ai-startup.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "API serving 50 companies, $18k MRR, 40% month-over-month growth. Processing 2M requests daily.",
+          "how_long_working": "8 months",
+          "what_tech_stack": "Python, FastAPI, PyTorch, Kubernetes, GCP",
+          "who_writes_code": "Both founders are ML engineers from DeepMind"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/fintech.mp4"
+            }
+          },
+          "link_to_product": "https://fintech-startup.com/beta",
+          "company_url": "https://fintech-startup.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "In beta with 5 banks testing our API. $500k in LOIs for when we get regulatory approval.",
+          "how_long_working": "14 months",
+          "what_tech_stack": "Go, PostgreSQL, AWS with SOC2 compliance",
+          "who_writes_code": "CTO from Goldman, 2 senior engineers"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ai-startup.mp4"
+              }
+            },
+            "link_to_product": "https://ai-startup.com/app",
+            "how_far_along": "API serving 50 companies, $18k MRR, 40% month-over-month growth. Processing 2M requests daily."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fintech.mp4"
+              }
+            },
+            "link_to_product": "https://fintech-startup.com/beta",
+            "how_far_along": "In beta with 5 banks testing our API. $500k in LOIs for when we get regulatory approval."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "API serving 50 companies, $18k MRR, 40% month-over-month growth. Processing 2M requests daily."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "In beta with 5 banks testing our API. $500k in LOIs for when we get regulatory approval."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "8 months",
+            "how_far_along": "API serving 50 companies, $18k MRR, 40% month-over-month growth. Processing 2M requests daily.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "14 months",
+            "how_far_along": "In beta with 5 banks testing our API. $500k in LOIs for when we get regulatory approval.",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python, FastAPI, PyTorch, Kubernetes, GCP",
+            "who_writes_code": "Both founders are ML engineers from DeepMind",
+            "how_far_along": "API serving 50 companies, $18k MRR, 40% month-over-month growth. Processing 2M requests daily."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Go, PostgreSQL, AWS with SOC2 compliance",
+            "who_writes_code": "CTO from Goldman, 2 senior engineers",
+            "how_far_along": "In beta with 5 banks testing our API. $500k in LOIs for when we get regulatory approval."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ai-startup.mp4"
+              }
+            },
+            "link_to_product": "https://ai-startup.com/app",
+            "company_url": "https://ai-startup.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "API serving 50 companies, $18k MRR, 40% month-over-month growth. Processing 2M requests daily.",
+            "how_long_working": "8 months",
+            "what_tech_stack": "Python, FastAPI, PyTorch, Kubernetes, GCP",
+            "who_writes_code": "Both founders are ML engineers from DeepMind"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/fintech.mp4"
+              }
+            },
+            "link_to_product": "https://fintech-startup.com/beta",
+            "company_url": "https://fintech-startup.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "In beta with 5 banks testing our API. $500k in LOIs for when we get regulatory approval.",
+            "how_long_working": "14 months",
+            "what_tech_stack": "Go, PostgreSQL, AWS with SOC2 compliance",
+            "who_writes_code": "CTO from Goldman, 2 senior engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/devtools.mp4"
+            }
+          },
+          "link_to_product": "https://devtools.dev",
+          "company_url": "https://devtools.dev",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Open source with 2k GitHub stars. 50 paid enterprise customers, $25k MRR.",
+          "how_long_working": "1 year",
+          "what_tech_stack": "Rust core, TypeScript bindings, Redis, PostgreSQL",
+          "who_writes_code": "3 founders, all ex-Stripe engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/social.mp4"
+            }
+          },
+          "link_to_product": "https://social-app.com",
+          "company_url": "https://social-app.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "100k signups, 15k DAU. Viral growth in college market. Planning Series A.",
+          "how_long_working": "10 months",
+          "what_tech_stack": "React Native, Node.js, Firebase, Algolia",
+          "who_writes_code": "2 technical co-founders"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/devtools.mp4"
+              }
+            },
+            "link_to_product": "https://devtools.dev",
+            "how_far_along": "Open source with 2k GitHub stars. 50 paid enterprise customers, $25k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/social.mp4"
+              }
+            },
+            "link_to_product": "https://social-app.com",
+            "how_far_along": "100k signups, 15k DAU. Viral growth in college market. Planning Series A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Open source with 2k GitHub stars. 50 paid enterprise customers, $25k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "100k signups, 15k DAU. Viral growth in college market. Planning Series A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "1 year",
+            "how_far_along": "Open source with 2k GitHub stars. 50 paid enterprise customers, $25k MRR.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "10 months",
+            "how_far_along": "100k signups, 15k DAU. Viral growth in college market. Planning Series A.",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Rust core, TypeScript bindings, Redis, PostgreSQL",
+            "who_writes_code": "3 founders, all ex-Stripe engineers",
+            "how_far_along": "Open source with 2k GitHub stars. 50 paid enterprise customers, $25k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "React Native, Node.js, Firebase, Algolia",
+            "who_writes_code": "2 technical co-founders",
+            "how_far_along": "100k signups, 15k DAU. Viral growth in college market. Planning Series A."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/devtools.mp4"
+              }
+            },
+            "link_to_product": "https://devtools.dev",
+            "company_url": "https://devtools.dev",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Open source with 2k GitHub stars. 50 paid enterprise customers, $25k MRR.",
+            "how_long_working": "1 year",
+            "what_tech_stack": "Rust core, TypeScript bindings, Redis, PostgreSQL",
+            "who_writes_code": "3 founders, all ex-Stripe engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/social.mp4"
+              }
+            },
+            "link_to_product": "https://social-app.com",
+            "company_url": "https://social-app.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "100k signups, 15k DAU. Viral growth in college market. Planning Series A.",
+            "how_long_working": "10 months",
+            "what_tech_stack": "React Native, Node.js, Firebase, Algolia",
+            "who_writes_code": "2 technical co-founders"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/ecommerce.mp4"
+            }
+          },
+          "link_to_product": "https://ecommerce-startup.com",
+          "company_url": "https://ecommerce-startup.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "D2C brand, $120k revenue last month. 40% repeat customer rate. Growing through TikTok and Instagram.",
+          "how_long_working": "11 months",
+          "what_tech_stack": "Shopify Plus, custom React storefront, Klaviyo",
+          "who_writes_code": "Contracted developer for custom work, mostly using Shopify apps"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/agency.mp4"
+            }
+          },
+          "link_to_product": "https://agency-tool.com",
+          "company_url": "https://agency-tool.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "10 agency clients, $7k MRR. Productizing our consulting services into SaaS.",
+          "how_long_working": "6 months on tool, 3 years as agency",
+          "what_tech_stack": "Laravel, Vue.js, MySQL",
+          "who_writes_code": "I'm the technical co-founder, built it myself"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ecommerce.mp4"
+              }
+            },
+            "link_to_product": "https://ecommerce-startup.com",
+            "how_far_along": "D2C brand, $120k revenue last month. 40% repeat customer rate. Growing through TikTok and Instagram."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/agency.mp4"
+              }
+            },
+            "link_to_product": "https://agency-tool.com",
+            "how_far_along": "10 agency clients, $7k MRR. Productizing our consulting services into SaaS."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "D2C brand, $120k revenue last month. 40% repeat customer rate. Growing through TikTok and Instagram."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "10 agency clients, $7k MRR. Productizing our consulting services into SaaS."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "11 months",
+            "how_far_along": "D2C brand, $120k revenue last month. 40% repeat customer rate. Growing through TikTok and Instagram.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "6 months on tool, 3 years as agency",
+            "how_far_along": "10 agency clients, $7k MRR. Productizing our consulting services into SaaS.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Shopify Plus, custom React storefront, Klaviyo",
+            "who_writes_code": "Contracted developer for custom work, mostly using Shopify apps",
+            "how_far_along": "D2C brand, $120k revenue last month. 40% repeat customer rate. Growing through TikTok and Instagram."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Laravel, Vue.js, MySQL",
+            "who_writes_code": "I'm the technical co-founder, built it myself",
+            "how_far_along": "10 agency clients, $7k MRR. Productizing our consulting services into SaaS."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/ecommerce.mp4"
+              }
+            },
+            "link_to_product": "https://ecommerce-startup.com",
+            "company_url": "https://ecommerce-startup.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "D2C brand, $120k revenue last month. 40% repeat customer rate. Growing through TikTok and Instagram.",
+            "how_long_working": "11 months",
+            "what_tech_stack": "Shopify Plus, custom React storefront, Klaviyo",
+            "who_writes_code": "Contracted developer for custom work, mostly using Shopify apps"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/agency.mp4"
+              }
+            },
+            "link_to_product": "https://agency-tool.com",
+            "company_url": "https://agency-tool.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "10 agency clients, $7k MRR. Productizing our consulting services into SaaS.",
+            "how_long_working": "6 months on tool, 3 years as agency",
+            "what_tech_stack": "Laravel, Vue.js, MySQL",
+            "who_writes_code": "I'm the technical co-founder, built it myself"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/healthtech.mp4"
+            }
+          },
+          "link_to_product": "https://healthtech.io/demo",
+          "company_url": "https://healthtech.io",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "3 clinic pilots, $4k MRR. Just got FDA 510(k) clearance. Starting sales to hospital systems.",
+          "how_long_working": "2 years",
+          "what_tech_stack": "Python, TensorFlow, HIPAA-compliant AWS infrastructure",
+          "who_writes_code": "CTO is a medical device engineer, 2 ML engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/edtech.mp4"
+            }
+          },
+          "link_to_product": "https://edtech-app.com",
+          "company_url": "https://edtech-app.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "Used by 5 schools, 2,000 students. Teachers love it. Working on district-level sales.",
+          "how_long_working": "9 months",
+          "what_tech_stack": "React, Node.js, MongoDB, deployed on Digital Ocean",
+          "who_writes_code": "Both founders are engineers, built it ourselves"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/healthtech.mp4"
+              }
+            },
+            "link_to_product": "https://healthtech.io/demo",
+            "how_far_along": "3 clinic pilots, $4k MRR. Just got FDA 510(k) clearance. Starting sales to hospital systems."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/edtech.mp4"
+              }
+            },
+            "link_to_product": "https://edtech-app.com",
+            "how_far_along": "Used by 5 schools, 2,000 students. Teachers love it. Working on district-level sales."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "3 clinic pilots, $4k MRR. Just got FDA 510(k) clearance. Starting sales to hospital systems."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "Used by 5 schools, 2,000 students. Teachers love it. Working on district-level sales."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "2 years",
+            "how_far_along": "3 clinic pilots, $4k MRR. Just got FDA 510(k) clearance. Starting sales to hospital systems.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "9 months",
+            "how_far_along": "Used by 5 schools, 2,000 students. Teachers love it. Working on district-level sales.",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python, TensorFlow, HIPAA-compliant AWS infrastructure",
+            "who_writes_code": "CTO is a medical device engineer, 2 ML engineers",
+            "how_far_along": "3 clinic pilots, $4k MRR. Just got FDA 510(k) clearance. Starting sales to hospital systems."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "React, Node.js, MongoDB, deployed on Digital Ocean",
+            "who_writes_code": "Both founders are engineers, built it ourselves",
+            "how_far_along": "Used by 5 schools, 2,000 students. Teachers love it. Working on district-level sales."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/healthtech.mp4"
+              }
+            },
+            "link_to_product": "https://healthtech.io/demo",
+            "company_url": "https://healthtech.io",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "3 clinic pilots, $4k MRR. Just got FDA 510(k) clearance. Starting sales to hospital systems.",
+            "how_long_working": "2 years",
+            "what_tech_stack": "Python, TensorFlow, HIPAA-compliant AWS infrastructure",
+            "who_writes_code": "CTO is a medical device engineer, 2 ML engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/edtech.mp4"
+              }
+            },
+            "link_to_product": "https://edtech-app.com",
+            "company_url": "https://edtech-app.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "Used by 5 schools, 2,000 students. Teachers love it. Working on district-level sales.",
+            "how_long_working": "9 months",
+            "what_tech_stack": "React, Node.js, MongoDB, deployed on Digital Ocean",
+            "who_writes_code": "Both founders are engineers, built it ourselves"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/pivot.mp4"
+            }
+          },
+          "link_to_product": "https://pivoted.app",
+          "company_url": "https://pivoted.app",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Pivoted 2 months ago from failed consumer app. New B2B product has 15 paying customers, $3k MRR already.",
+          "how_long_working": "Total 18 months, but only 2 months on current product",
+          "what_tech_stack": "Leveraging some of our old codebase. Python, PostgreSQL, Heroku",
+          "who_writes_code": "Technical co-founder and one engineer"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/pre-product.mp4"
+            }
+          },
+          "link_to_product": "",
+          "company_url": "https://pre-product.com",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Deep in customer discovery. Interviewed 100 potential customers. Clear pain point identified. Building MVP now.",
+          "how_long_working": "3 months",
+          "what_tech_stack": "Will use Python and React",
+          "who_writes_code": "I'm a full-stack developer, starting to code now"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/pivot.mp4"
+              }
+            },
+            "link_to_product": "https://pivoted.app",
+            "how_far_along": "Pivoted 2 months ago from failed consumer app. New B2B product has 15 paying customers, $3k MRR already."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/pre-product.mp4"
+              }
+            },
+            "link_to_product": "",
+            "how_far_along": "Deep in customer discovery. Interviewed 100 potential customers. Clear pain point identified. Building MVP now."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Pivoted 2 months ago from failed consumer app. New B2B product has 15 paying customers, $3k MRR already."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Deep in customer discovery. Interviewed 100 potential customers. Clear pain point identified. Building MVP now."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "Total 18 months, but only 2 months on current product",
+            "how_far_along": "Pivoted 2 months ago from failed consumer app. New B2B product has 15 paying customers, $3k MRR already.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "3 months",
+            "how_far_along": "Deep in customer discovery. Interviewed 100 potential customers. Clear pain point identified. Building MVP now.",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Leveraging some of our old codebase. Python, PostgreSQL, Heroku",
+            "who_writes_code": "Technical co-founder and one engineer",
+            "how_far_along": "Pivoted 2 months ago from failed consumer app. New B2B product has 15 paying customers, $3k MRR already."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Will use Python and React",
+            "who_writes_code": "I'm a full-stack developer, starting to code now",
+            "how_far_along": "Deep in customer discovery. Interviewed 100 potential customers. Clear pain point identified. Building MVP now."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/pivot.mp4"
+              }
+            },
+            "link_to_product": "https://pivoted.app",
+            "company_url": "https://pivoted.app",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Pivoted 2 months ago from failed consumer app. New B2B product has 15 paying customers, $3k MRR already.",
+            "how_long_working": "Total 18 months, but only 2 months on current product",
+            "what_tech_stack": "Leveraging some of our old codebase. Python, PostgreSQL, Heroku",
+            "who_writes_code": "Technical co-founder and one engineer"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/pre-product.mp4"
+              }
+            },
+            "link_to_product": "",
+            "company_url": "https://pre-product.com",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Deep in customer discovery. Interviewed 100 potential customers. Clear pain point identified. Building MVP now.",
+            "how_long_working": "3 months",
+            "what_tech_stack": "Will use Python and React",
+            "who_writes_code": "I'm a full-stack developer, starting to code now"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/climate.mp4"
+            }
+          },
+          "link_to_product": "https://climatetech.co/app",
+          "company_url": "https://climatetech.co",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Carbon accounting platform. 20 enterprise customers including 3 Fortune 500. $35k MRR.",
+          "how_long_working": "14 months",
+          "what_tech_stack": "Python, Django, PostgreSQL, AWS, integrations with major ERPs",
+          "who_writes_code": "CTO (ex-Google) and 3 engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/gaming.mp4"
+            }
+          },
+          "link_to_product": "https://gaming-startup.com",
+          "company_url": "https://gaming-startup.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "Mobile game with 500k downloads. $15k/month from in-app purchases. 8% D30 retention.",
+          "how_long_working": "8 months",
+          "what_tech_stack": "Unity, C#, PlayFab, Firebase",
+          "who_writes_code": "Solo founder, game developer with 5 shipped titles"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/climate.mp4"
+              }
+            },
+            "link_to_product": "https://climatetech.co/app",
+            "how_far_along": "Carbon accounting platform. 20 enterprise customers including 3 Fortune 500. $35k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/gaming.mp4"
+              }
+            },
+            "link_to_product": "https://gaming-startup.com",
+            "how_far_along": "Mobile game with 500k downloads. $15k/month from in-app purchases. 8% D30 retention."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Carbon accounting platform. 20 enterprise customers including 3 Fortune 500. $35k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Mobile game with 500k downloads. $15k/month from in-app purchases. 8% D30 retention."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "14 months",
+            "how_far_along": "Carbon accounting platform. 20 enterprise customers including 3 Fortune 500. $35k MRR.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "8 months",
+            "how_far_along": "Mobile game with 500k downloads. $15k/month from in-app purchases. 8% D30 retention.",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python, Django, PostgreSQL, AWS, integrations with major ERPs",
+            "who_writes_code": "CTO (ex-Google) and 3 engineers",
+            "how_far_along": "Carbon accounting platform. 20 enterprise customers including 3 Fortune 500. $35k MRR."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Unity, C#, PlayFab, Firebase",
+            "who_writes_code": "Solo founder, game developer with 5 shipped titles",
+            "how_far_along": "Mobile game with 500k downloads. $15k/month from in-app purchases. 8% D30 retention."
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/climate.mp4"
+              }
+            },
+            "link_to_product": "https://climatetech.co/app",
+            "company_url": "https://climatetech.co",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Carbon accounting platform. 20 enterprise customers including 3 Fortune 500. $35k MRR.",
+            "how_long_working": "14 months",
+            "what_tech_stack": "Python, Django, PostgreSQL, AWS, integrations with major ERPs",
+            "who_writes_code": "CTO (ex-Google) and 3 engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/gaming.mp4"
+              }
+            },
+            "link_to_product": "https://gaming-startup.com",
+            "company_url": "https://gaming-startup.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "Mobile game with 500k downloads. $15k/month from in-app purchases. 8% D30 retention.",
+            "how_long_working": "8 months",
+            "what_tech_stack": "Unity, C#, PlayFab, Firebase",
+            "who_writes_code": "Solo founder, game developer with 5 shipped titles"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 2
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/startup1.mp4"
+            }
+          },
+          "link_to_product": "https://startup1.app",
+          "company_url": "https://startup1.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "1000 users, $20k MRR, 25% growth",
+          "how_long_working": "10 months",
+          "what_tech_stack": "Node.js, React, PostgreSQL",
+          "who_writes_code": "Both founders are engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/startup2.mp4"
+            }
+          },
+          "link_to_product": "https://startup2.app",
+          "company_url": "https://startup2.com",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "500 beta users",
+          "how_long_working": "6 months",
+          "what_tech_stack": "Python, Django",
+          "who_writes_code": "Technical founder"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/startup3.mp4"
+            }
+          },
+          "link_to_product": "https://startup3.app",
+          "company_url": "https://startup3.com",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "50 paying customers, $5k MRR",
+          "how_long_working": "8 months",
+          "what_tech_stack": "Ruby on Rails, PostgreSQL",
+          "who_writes_code": "2 developers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/startup4.mp4"
+            }
+          },
+          "link_to_product": "",
+          "company_url": "https://startup4.com",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Building MVP",
+          "how_long_working": "3 months",
+          "what_tech_stack": "React Native",
+          "who_writes_code": "Outsourced"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup1.mp4"
+              }
+            },
+            "link_to_product": "https://startup1.app",
+            "how_far_along": "1000 users, $20k MRR, 25% growth"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup2.mp4"
+              }
+            },
+            "link_to_product": "https://startup2.app",
+            "how_far_along": "500 beta users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup3.mp4"
+              }
+            },
+            "link_to_product": "https://startup3.app",
+            "how_far_along": "50 paying customers, $5k MRR"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup4.mp4"
+              }
+            },
+            "link_to_product": "",
+            "how_far_along": "Building MVP"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "1000 users, $20k MRR, 25% growth"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "500 beta users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "50 paying customers, $5k MRR"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Building MVP"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "10 months",
+            "how_far_along": "1000 users, $20k MRR, 25% growth",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "6 months",
+            "how_far_along": "500 beta users",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "8 months",
+            "how_far_along": "50 paying customers, $5k MRR",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "3 months",
+            "how_far_along": "Building MVP",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Node.js, React, PostgreSQL",
+            "who_writes_code": "Both founders are engineers",
+            "how_far_along": "1000 users, $20k MRR, 25% growth"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python, Django",
+            "who_writes_code": "Technical founder",
+            "how_far_along": "500 beta users"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Ruby on Rails, PostgreSQL",
+            "who_writes_code": "2 developers",
+            "how_far_along": "50 paying customers, $5k MRR"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "React Native",
+            "who_writes_code": "Outsourced",
+            "how_far_along": "Building MVP"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup1.mp4"
+              }
+            },
+            "link_to_product": "https://startup1.app",
+            "company_url": "https://startup1.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "1000 users, $20k MRR, 25% growth",
+            "how_long_working": "10 months",
+            "what_tech_stack": "Node.js, React, PostgreSQL",
+            "who_writes_code": "Both founders are engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup2.mp4"
+              }
+            },
+            "link_to_product": "https://startup2.app",
+            "company_url": "https://startup2.com",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "500 beta users",
+            "how_long_working": "6 months",
+            "what_tech_stack": "Python, Django",
+            "who_writes_code": "Technical founder"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup3.mp4"
+              }
+            },
+            "link_to_product": "https://startup3.app",
+            "company_url": "https://startup3.com",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "50 paying customers, $5k MRR",
+            "how_long_working": "8 months",
+            "what_tech_stack": "Ruby on Rails, PostgreSQL",
+            "who_writes_code": "2 developers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/startup4.mp4"
+              }
+            },
+            "link_to_product": "",
+            "company_url": "https://startup4.com",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Building MVP",
+            "how_long_working": "3 months",
+            "what_tech_stack": "React Native",
+            "who_writes_code": "Outsourced"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 4
+  },
+  {
+    "value": {
+      "items": [
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/a1.mp4"
+            }
+          },
+          "link_to_product": "https://a1.io",
+          "company_url": "https://a1.io",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "$50k MRR, 200 enterprise customers",
+          "how_long_working": "18 months",
+          "what_tech_stack": "Go, Kubernetes, GCP",
+          "who_writes_code": "Team of 5 engineers"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/a2.mp4"
+            }
+          },
+          "link_to_product": "https://a2.io",
+          "company_url": "https://a2.io",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "$30k MRR, 100 SMB customers",
+          "how_long_working": "12 months",
+          "what_tech_stack": "Python, AWS",
+          "who_writes_code": "2 co-founders"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/a3.mp4"
+            }
+          },
+          "link_to_product": "https://a3.io",
+          "company_url": "https://a3.io",
+          "are_people_using": true,
+          "do_have_revenue": false,
+          "how_far_along": "10k users, no revenue yet",
+          "how_long_working": "9 months",
+          "what_tech_stack": "React, Firebase",
+          "who_writes_code": "Solo developer"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/a4.mp4"
+            }
+          },
+          "link_to_product": "",
+          "company_url": "https://a4.io",
+          "are_people_using": false,
+          "do_have_revenue": false,
+          "how_far_along": "Still in research phase",
+          "how_long_working": "1 month",
+          "what_tech_stack": "TBD",
+          "who_writes_code": "Looking for CTO"
+        },
+        {
+          "demo_video": {
+            "type": "video_url",
+            "video_url": {
+              "url": "https://example.com/a5.mp4"
+            }
+          },
+          "link_to_product": "https://a5.io",
+          "company_url": "https://a5.io",
+          "are_people_using": true,
+          "do_have_revenue": true,
+          "how_far_along": "$8k MRR from 40 customers",
+          "how_long_working": "7 months",
+          "what_tech_stack": "Node.js, MongoDB",
+          "who_writes_code": "Technical co-founder"
+        }
+      ]
+    },
+    "compiledTasks": [
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a1.mp4"
+              }
+            },
+            "link_to_product": "https://a1.io",
+            "how_far_along": "$50k MRR, 200 enterprise customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a2.mp4"
+              }
+            },
+            "link_to_product": "https://a2.io",
+            "how_far_along": "$30k MRR, 100 SMB customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a3.mp4"
+              }
+            },
+            "link_to_product": "https://a3.io",
+            "how_far_along": "10k users, no revenue yet"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a4.mp4"
+              }
+            },
+            "link_to_product": "",
+            "how_far_along": "Still in research phase"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "product-existence-scorer",
+          "commit": "338a8559b33af5b6d03c62d2e4d937426ce86bb6",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a5.mp4"
+              }
+            },
+            "link_to_product": "https://a5.io",
+            "how_far_along": "$8k MRR from 40 customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "$50k MRR, 200 enterprise customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "$30k MRR, 100 SMB customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "10k users, no revenue yet"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Still in research phase"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "user-revenue-scorer",
+          "commit": "020131bc08686093d44e115e300a9fa7ad0b37b5",
+          "input": {
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "$8k MRR from 40 customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "18 months",
+            "how_far_along": "$50k MRR, 200 enterprise customers",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "12 months",
+            "how_far_along": "$30k MRR, 100 SMB customers",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "9 months",
+            "how_far_along": "10k users, no revenue yet",
+            "are_people_using": true,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "1 month",
+            "how_far_along": "Still in research phase",
+            "are_people_using": false,
+            "do_have_revenue": false
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "progress-velocity-scorer",
+          "commit": "e4843d31f91c13d2417f18a065d14cb89ef52449",
+          "input": {
+            "how_long_working": "7 months",
+            "how_far_along": "$8k MRR from 40 customers",
+            "are_people_using": true,
+            "do_have_revenue": true
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Go, Kubernetes, GCP",
+            "who_writes_code": "Team of 5 engineers",
+            "how_far_along": "$50k MRR, 200 enterprise customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Python, AWS",
+            "who_writes_code": "2 co-founders",
+            "how_far_along": "$30k MRR, 100 SMB customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "React, Firebase",
+            "who_writes_code": "Solo developer",
+            "how_far_along": "10k users, no revenue yet"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "TBD",
+            "who_writes_code": "Looking for CTO",
+            "how_far_along": "Still in research phase"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "technical-foundation-scorer",
+          "commit": "1de91c1bf18f00b9f0bfbab8c4771ebd56d7dd30",
+          "input": {
+            "what_tech_stack": "Node.js, MongoDB",
+            "who_writes_code": "Technical co-founder",
+            "how_far_along": "$8k MRR from 40 customers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ],
+      [
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a1.mp4"
+              }
+            },
+            "link_to_product": "https://a1.io",
+            "company_url": "https://a1.io",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "$50k MRR, 200 enterprise customers",
+            "how_long_working": "18 months",
+            "what_tech_stack": "Go, Kubernetes, GCP",
+            "who_writes_code": "Team of 5 engineers"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a2.mp4"
+              }
+            },
+            "link_to_product": "https://a2.io",
+            "company_url": "https://a2.io",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "$30k MRR, 100 SMB customers",
+            "how_long_working": "12 months",
+            "what_tech_stack": "Python, AWS",
+            "who_writes_code": "2 co-founders"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a3.mp4"
+              }
+            },
+            "link_to_product": "https://a3.io",
+            "company_url": "https://a3.io",
+            "are_people_using": true,
+            "do_have_revenue": false,
+            "how_far_along": "10k users, no revenue yet",
+            "how_long_working": "9 months",
+            "what_tech_stack": "React, Firebase",
+            "who_writes_code": "Solo developer"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a4.mp4"
+              }
+            },
+            "link_to_product": "",
+            "company_url": "https://a4.io",
+            "are_people_using": false,
+            "do_have_revenue": false,
+            "how_far_along": "Still in research phase",
+            "how_long_working": "1 month",
+            "what_tech_stack": "TBD",
+            "who_writes_code": "Looking for CTO"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        },
+        {
+          "type": "scalar.function",
+          "owner": "ObjectiveAI-claude-code-1",
+          "repository": "holistic-traction-scorer",
+          "commit": "85d59970e619c6995bc7e318ea9c517a4cbc9572",
+          "input": {
+            "demo_video": {
+              "type": "video_url",
+              "video_url": {
+                "url": "https://example.com/a5.mp4"
+              }
+            },
+            "link_to_product": "https://a5.io",
+            "company_url": "https://a5.io",
+            "are_people_using": true,
+            "do_have_revenue": true,
+            "how_far_along": "$8k MRR from 40 customers",
+            "how_long_working": "7 months",
+            "what_tech_stack": "Node.js, MongoDB",
+            "who_writes_code": "Technical co-founder"
+          },
+          "output": {
+            "$starlark": "(lambda scores: [s / sum(scores) if sum(scores) > 0 else 1.0 / len(scores) for s in scores])([o for o in output])"
+          }
+        }
+      ]
+    ],
+    "outputLength": 5
+  }
+]
